@@ -1,0 +1,43 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Build the binary
+    deps: [build]
+
+  tidy:
+    desc: Run go mod tidy
+    cmds:
+      - go mod tidy
+
+  build:
+    desc: Build the binary
+    deps: [tidy]
+    cmds:
+      - go build -o sprite-files .
+
+  install:
+    desc: Install to GOPATH/bin
+    cmds:
+      - go install .
+
+  clean:
+    desc: Remove build artifacts
+    cmds:
+      - rm -f sprite-files
+
+  fmt:
+    desc: Format code
+    cmds:
+      - go fmt ./...
+
+  lint:
+    desc: Run linter
+    cmds:
+      - golangci-lint run
+
+  test:
+    desc: Run tests
+    deps: [lint]
+    cmds:
+      - go test -v ./...

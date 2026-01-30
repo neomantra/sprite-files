@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch sprite-files",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}/main.go",
+            "console": "integratedTerminal",
+            "args": [
+                "upload"
+            ],
+            "env": {
+                "SPRITE_TOKEN": "<your_token>",
+            }
+        }
+    ]
+}
